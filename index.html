@@ -3,348 +3,461 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>CQC Persone - Gestione Professionale del Trasporto</title>
-    <script src="https://cdn.tailwindcss.com"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <title>CQC Persone - Il Contratto di Trasporto</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;600;700&display=swap');
-        body { font-family: 'Lexend', sans-serif; background-color: #020617; color: #f8fafc; }
-        .slide { display: none; min-height: 600px; }
-        .slide.active { display: flex; flex-direction: column; animation: fadeIn 0.4s ease-out; }
-        @keyframes fadeIn { from { opacity: 0; transform: scale(0.98); } to { opacity: 1; transform: scale(1); } }
-        .tech-analysis { border-left: 4px solid #3b82f6; background: rgba(59, 130, 246, 0.05); }
-        .critical-warning { border-left: 4px solid #ef4444; background: rgba(239, 68, 68, 0.05); }
-        .highlight { color: #fbbf24; font-weight: 600; }
-        .btn-nav { transition: all 0.3s ease; }
-        .btn-nav:hover { transform: translateY(-2px); }
+        /* CORE DESIGN PRINCIPLES */
+        * { box-sizing: border-box; }
+        body { margin: 0; padding: 0; background-color: #0f172a; display: flex; justify-content: center; align-items: center; min-height: 100vh; font-family: 'Lato', sans-serif; overflow: hidden; }
+        
+        .presentation-wrapper { position: relative; width: 1280px; height: 720px; }
+
+        .slide-container { 
+            width: 100%; 
+            height: 100%; 
+            background-color: #ffffff; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            display: none; 
+            flex-direction: column; 
+            box-shadow: 0 40px 100px rgba(0,0,0,0.5); 
+            border-radius: 8px; 
+            transition: opacity 0.5s ease;
+        }
+        
+        .slide-container.active { display: flex; animation: fadeIn 0.5s ease; }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        /* THEME COLORS */
+        :root { --primary: #1e3a8a; --secondary: #334155; --accent: #2563eb; --true: #16a34a; --false: #dc2626; --legend-bg: #f8fafc; }
+
+        .slide-container::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 8px; background: linear-gradient(90deg, var(--primary), var(--accent)); z-index: 10; }
+        .bg-blob { position: absolute; width: 600px; height: 600px; background: radial-gradient(circle, rgba(37, 99, 235, 0.05) 0%, rgba(255,255,255,0) 70%); top: -200px; right: -200px; z-index: 0; border-radius: 50%; }
+
+        h1, h2, h3 { font-family: 'Poppins', sans-serif; margin: 0; color: var(--primary); }
+        h1 { font-size: 64px; font-weight: 700; line-height: 1.1; }
+        .slide-title { font-size: 36px; font-weight: 700; margin-bottom: 25px; padding-left: 60px; padding-top: 40px; position: relative; z-index: 5; text-transform: uppercase; letter-spacing: -1px; }
+        p, li { font-size: 19px; line-height: 1.6; color: var(--secondary); }
+
+        .content-area { flex-grow: 1; padding: 0 60px; display: flex; flex-direction: column; z-index: 5; position: relative; justify-content: center; }
+        .two-column { display: grid; grid-template-columns: 1fr 1fr; gap: 50px; width: 100%; align-items: center; }
+        
+        /* QUIZ CARDS */
+        .quiz-container { display: flex; flex-direction: column; gap: 15px; width: 100%; }
+        .quiz-item { padding: 18px 24px; border-radius: 12px; display: flex; align-items: flex-start; gap: 15px; border: 1px solid #e2e8f0; position: relative; }
+        .quiz-item.true { border-left: 8px solid var(--true); background-color: #f0fdf4; }
+        .quiz-item.false { border-left: 8px solid var(--false); background-color: #fef2f2; }
+        .quiz-icon { font-size: 26px; margin-top: 4px; }
+        .true .quiz-icon { color: var(--true); }
+        .false .quiz-icon { color: var(--false); }
+        .quiz-analysis { font-size: 15px; font-weight: 700; text-transform: uppercase; margin-top: 8px; display: block; color: var(--secondary); border-top: 1px solid rgba(0,0,0,0.05); padding-top: 5px; }
+
+        /* GLOSSARY BOXES */
+        .glossary-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+        .glossary-box { background: #f8fafc; padding: 30px; border-radius: 16px; border: 1px solid #e2e8f0; transition: transform 0.3s ease; }
+        .glossary-box:hover { transform: translateY(-5px); border-color: var(--accent); }
+        .glossary-box h3 { font-size: 26px; margin-bottom: 12px; color: var(--accent); }
+
+        /* LEGEND FOOTER */
+        .legend-footer { height: 85px; background-color: var(--legend-bg); border-top: 1px solid #e2e8f0; display: flex; align-items: center; padding: 0 60px; gap: 30px; margin-top: auto; z-index: 10; }
+        .legend-title { font-size: 12px; font-weight: 800; color: #64748b; text-transform: uppercase; letter-spacing: 1.5px; min-width: 140px; }
+        .legend-items { display: flex; gap: 15px; flex-wrap: nowrap; overflow: hidden; }
+        .legend-tag { font-size: 13px; font-weight: 600; color: var(--primary); background: #ffffff; padding: 6px 14px; border-radius: 20px; border: 1px solid #cbd5e1; white-space: nowrap; box-shadow: 0 2px 4px rgba(0,0,0,0.02); }
+
+        /* NAVIGATION BUTTONS */
+        .nav-btn { position: absolute; bottom: 20px; right: 20px; z-index: 100; display: flex; gap: 10px; }
+        .btn { background: var(--primary); color: white; border: none; padding: 12px 20px; border-radius: 8px; cursor: pointer; font-weight: 700; display: flex; align-items: center; gap: 10px; transition: all 0.2s; }
+        .btn:hover { background: var(--accent); transform: scale(1.05); }
+        .btn:disabled { background: #cbd5e1; cursor: not-allowed; transform: none; }
+
+        /* SECTION TITLE */
+        .section-title-layout { display: flex; flex-direction: column; justify-content: center; align-items: center; height: 100%; text-align: center; padding: 0 100px; }
+        .section-title-layout hr { width: 100px; border: none; height: 5px; background: var(--accent); margin: 40px 0; }
+
+        .pro-label { position: absolute; top: 40px; right: 60px; font-weight: 800; color: var(--accent); letter-spacing: 2px; text-transform: uppercase; font-size: 14px; }
     </style>
 </head>
-<body class="p-2 md:p-6">
+<body>
 
-<div class="max-w-7xl mx-auto bg-slate-900/50 backdrop-blur-xl rounded-3xl shadow-2xl border border-white/5 overflow-hidden">
-    <!-- Header Professionale -->
-    <div class="bg-slate-950 p-6 flex justify-between items-center border-b border-white/10">
-        <div>
-            <h1 class="text-xl font-bold tracking-tight text-white uppercase">Obiettivo 1.5 <span class="text-blue-500">| Formazione Professionale CQC</span></h1>
-            <p class="text-slate-400 text-xs font-medium">Sicurezza, Comfort e Responsabilità Contrattuale</p>
-        </div>
-        <div class="text-right flex items-center space-x-4">
-            <span id="slideCounter" class="text-xs font-mono bg-blue-500/20 text-blue-400 px-3 py-1 rounded-full">01 / 10</span>
+<div class="presentation-wrapper">
+    
+    <!-- Navigation -->
+    <div class="nav-btn">
+        <button class="btn" id="prevBtn" onclick="prevSlide()"><i class="fa-solid fa-chevron-left"></i></button>
+        <button class="btn" id="nextBtn" onclick="nextSlide()"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+
+    <!-- Slide 1: Copertina -->
+    <div class="slide-container active" id="slide1">
+        <div class="bg-blob"></div>
+        <div class="section-title-layout">
+            <p style="text-transform: uppercase; font-weight: 700; letter-spacing: 4px; color: var(--accent); margin-bottom: 20px;">Modulo Professionale Qualifica CQC</p>
+            <h1>Il Contratto di Trasporto <br>su Strada</h1>
+            <hr>
+            <p style="font-size: 26px; max-width: 900px; color: #475569;">Fondamenti giuridici, responsabilità del conducente e tecniche di risoluzione dei quiz ministeriali.</p>
         </div>
     </div>
 
-    <!-- Progress Bar -->
-    <div class="h-1 w-full bg-slate-800">
-        <div id="progressBar" class="h-full bg-blue-500 transition-all duration-500" style="width: 10%;"></div>
+    <!-- Slide 2: Legenda I: Gli Attori -->
+    <div class="slide-container" id="slide2">
+        <span class="pro-label">Legenda Professionale</span>
+        <h2 class="slide-title">I Protagonisti del Rapporto</h2>
+        <div class="content-area">
+            <div class="glossary-grid">
+                <div class="glossary-box">
+                    <h3>Vettore</h3>
+                    <p>L'azienda che assume l'obbligo legale di trasferire il passeggero. È il responsabile principale del contratto.</p>
+                </div>
+                <div class="glossary-box">
+                    <h3>Conducente</h3>
+                    <p>Il professionista che esegue materialmente il viaggio. Deve garantire sicurezza e comfort costanti.</p>
+                </div>
+                <div class="glossary-box">
+                    <h3>Committente</h3>
+                    <p>Chi prenota o paga il viaggio (es. agenzia). Risponde dell'esattezza dei documenti forniti.</p>
+                </div>
+                <div class="glossary-box">
+                    <h3>Viaggiatore</h3>
+                    <p>Il passeggero beneficiario. Ha diritto all'incolumità ma ha il dovere di autoprotezione.</p>
+                </div>
+            </div>
+        </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">Vettore</span>
+                <span class="legend-tag">Conducente</span>
+                <span class="legend-tag">Committente</span>
+                <span class="legend-tag">Viaggiatore</span>
+            </div>
+        </div>
     </div>
 
-    <!-- Main Content Area -->
-    <div class="p-6 md:p-12">
-        
-        <!-- SLIDE 1: Fondamenti Giuridici (Art. 1678) -->
-        <div class="slide active" data-step="1">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Il Fondamento: Art. 1678 C.C.</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="space-y-6">
-                    <p class="text-lg text-slate-300 leading-relaxed">Il conducente professionale non sta solo guidando; sta <span class="highlight">eseguendo una prestazione contrattuale</span>. Il vettore si obbliga a trasferire persone verso corrispettivo.</p>
-                    <div class="tech-analysis p-6 rounded-2xl">
-                        <h3 class="text-blue-400 font-bold mb-3 uppercase text-sm tracking-widest">Inquadramento Tecnico</h3>
-                        <ul class="space-y-3 text-sm">
-                            <li class="flex items-start"><i class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span>Contratto <span class="font-bold">TIPICO</span>: Regolato interamente dalla legge.</span></li>
-                            <li class="flex items-start"><i class="fa-solid fa-check text-blue-500 mt-1 mr-3"></i><span>Natura <span class="font-bold">ONEROSA</span>: Prevede un pagamento (corrispettivo).</span></li>
-                        </ul>
-                    </div>
+    <!-- Slide 3: Legenda II: Definizioni -->
+    <div class="slide-container" id="slide3">
+        <span class="pro-label">Legenda Professionale</span>
+        <h2 class="slide-title">Terminologia Tecnica</h2>
+        <div class="content-area">
+            <div class="glossary-grid">
+                <div class="glossary-box">
+                    <h3>Contratto Tipico</h3>
+                    <p>Contratto con "nome e regole" scritti nel Codice Civile. Il trasporto è tipico (Art. 1678).</p>
                 </div>
-                <div class="critical-warning p-6 rounded-2xl">
-                    <h3 class="text-red-500 font-bold mb-3 uppercase text-sm tracking-widest">Focus Esame - Errore 36%</h3>
-                    <p class="text-slate-200 italic mb-4">"L'oggetto del contratto è il viaggiatore"</p>
-                    <p class="text-sm text-slate-400 border-t border-red-500/20 pt-4">
-                        <span class="text-red-400 font-bold uppercase">Correzione Tecnica:</span> Il passeggero è un soggetto, mai un oggetto. L'oggetto del contratto è la prestazione, ovvero l'azione fisica del <span class="highlight">TRASFERIMENTO</span>.
-                    </p>
+                <div class="glossary-box">
+                    <h3>Titolo di Viaggio</h3>
+                    <p>Il biglietto. Documento di legittimazione che prova il diritto del passeggero a salire a bordo.</p>
+                </div>
+                <div class="glossary-box">
+                    <h3>Resp. Contrattuale</h3>
+                    <p>Danni legati al viaggio (infortuni, bagagli). Avviene "dentro" il rapporto tra cliente e ditta.</p>
+                </div>
+                <div class="glossary-box">
+                    <h3>Resp. Extracontrattuale</h3>
+                    <p>Danni a terzi estranei (pedoni). Coperta dall'assicurazione obbligatoria RCA.</p>
                 </div>
             </div>
         </div>
-
-        <!-- SLIDE 2: Il Titolo di Viaggio (Valenza Legale) -->
-        <div class="slide" data-step="2">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Il Biglietto: Oltre lo Scontrino</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="space-y-4">
-                    <p class="text-slate-300 italic">Il titolo di viaggio è un documento di legittimazione e uno scontrino fiscale.</p>
-                    <div class="bg-slate-800/50 p-6 rounded-xl border border-white/5">
-                        <h4 class="text-blue-400 font-bold text-xs uppercase mb-4">Obblighi del Vettore</h4>
-                        <p class="text-sm">Rilasciare il titolo è un obbligo di legge. L'omissione nei servizi di linea è un'infrazione di <span class="text-red-400 font-bold uppercase">particolare gravità</span>.</p>
-                    </div>
-                </div>
-                <div class="critical-warning p-6 rounded-2xl">
-                    <h3 class="text-red-500 font-black mb-3 italic uppercase text-xs">Errore Esame 37%</h3>
-                    <p class="text-slate-200 mb-4">"Il biglietto serve a pretendere il viaggio dal <span class="highlight">committente</span>"</p>
-                    <p class="text-sm text-slate-400">
-                        <span class="text-red-400 font-bold uppercase">Logica Professionale:</span> Il passeggero ha un rapporto diretto con chi esegue il trasporto. Il diritto si esercita verso il <span class="text-green-500 font-bold underline">VETTORE</span>, non verso chi ha organizzato o pagato il gruppo.
-                    </p>
-                </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">Contratto Tipico</span>
+                <span class="legend-tag">Biglietto</span>
+                <span class="legend-tag">Resp. Contrattuale</span>
+                <span class="legend-tag">RCA</span>
             </div>
         </div>
+    </div>
 
-        <!-- SLIDE 3: Fisica e Diritto (Il cuore della guida) -->
-        <div class="slide" data-step="3">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Fisica applicata al Contratto</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="space-y-6">
-                    <p class="text-slate-300">L'obbligo di <span class="highlight">protezione</span> sancito dal contratto impone al conducente di gestire le forze fisiche per non nuocere ai passeggeri.</p>
-                    <div class="tech-analysis p-6 rounded-2xl">
-                        <h4 class="text-blue-400 font-bold text-xs uppercase mb-3">Interazione Fisica-Legale</h4>
-                        <ul class="text-sm space-y-3">
-                            <li><i class="fa-solid fa-circle-nodes text-blue-500 mr-2"></i><strong>Forza Centrifuga:</strong> Una curva troppo veloce è una violazione del comfort e della sicurezza (Responsabilità Contrattuale).</li>
-                            <li><i class="fa-solid fa-gauge-high text-blue-500 mr-2"></i><strong>Decelerazione:</strong> Frenate brusche ingiustificate espongono il vettore a risarcimenti diretti.</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="critical-warning p-6 rounded-2xl border-l-yellow-500 bg-yellow-500/5">
-                    <h3 class="text-yellow-500 font-black mb-3 italic uppercase text-xs">Nota per il Conducente</h3>
-                    <p class="text-slate-200 mb-4">L'obbligo di protezione del vettore <span class="font-bold">non esime</span> il passeggero dall'onere di <span class="highlight">autoprotezione</span> (es: tenersi ai sostegni).</p>
-                    <p class="text-xs text-slate-400 italic">Molti candidati (26% errore) pensano che il passeggero non abbia responsabilità. Falso: deve collaborare alla propria sicurezza.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 4: Contenuti Obbligatori (Analisi Tecnica) -->
-        <div class="slide" data-step="4">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Anatomia del Titolo di Viaggio</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-8">
-                <div class="bg-slate-800 p-6 rounded-2xl border border-blue-900/30">
-                    <h4 class="text-blue-400 font-bold uppercase text-xs mb-4">Indispensabile (Fiscale/Servizio)</h4>
-                    <ul class="space-y-3 text-sm">
-                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Dati fiscali del vettore</li>
-                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Prezzo del trasporto</li>
-                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Località di <span class="highlight">SALITA e DISCESA</span></li>
-                        <li><i class="fa-solid fa-check text-green-500 mr-2"></i>Periodo di validità</li>
+    <!-- Slide 4: Art. 1678 e Quiz Oggetto -->
+    <div class="slide-container" id="slide4">
+        <h2 class="slide-title">La Definizione di Legge</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="text-block">
+                    <p style="font-size: 22px; border-left: 4px solid var(--accent); padding-left: 20px;">L'autista esegue l'<strong>Art. 1678 C.C.</strong>: trasferire persone o cose verso corrispettivo.</p>
+                    <ul style="margin-top: 30px; font-weight: 600; color: var(--primary);">
+                        <li>NATURA: Tipico e Oneroso.</li>
+                        <li>OGGETTO: L'azione del trasferimento.</li>
                     </ul>
                 </div>
-                <div class="critical-warning p-6 rounded-2xl">
-                    <h3 class="text-red-500 font-black mb-3 italic uppercase text-xs">Errore Esame 38% - 33%</h3>
-                    <p class="text-slate-300 text-sm mb-4">Non farti ingannare: non servono né la <span class="highlight">targa</span> dell'autobus, né il <span class="highlight">nome</span> del passeggero, né la <span class="highlight">durata</span> prevista del viaggio (es. "durata 2 ore").</p>
-                    <p class="text-xs p-3 bg-red-950 rounded-lg">Punto critico: Molti pensano che le fermate di salita/discesa non servano. <span class="font-bold uppercase underline">Falso:</span> sono fondamentali per definire la tratta acquistata.</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 5: Responsabilità Contrattuale vs RCA -->
-        <div class="slide" data-step="5">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Contrattuale vs Extracontrattuale</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="space-y-4">
-                    <p class="text-sm text-slate-400">Distinguere nettamente l'ambito di intervento delle tutele.</p>
-                    <div class="p-6 bg-blue-900/10 rounded-2xl border border-blue-800">
-                        <p class="font-bold text-blue-400 mb-2">CONTRATTUALE (Art. 1681)</p>
-                        <p class="text-sm">Protegge chi è <span class="highlight">all'interno</span> del contratto: passeggeri e bagagli. Non è coperta dalla RCA.</p>
+                <div class="quiz-container">
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>L'oggetto del contratto è il viaggiatore.</p>
+                            <span class="quiz-analysis">Nocciolo: Errore del 36%. L'oggetto è il TRASFERIMENTO (l'azione).</span>
+                        </div>
                     </div>
-                    <div class="p-6 bg-slate-800/50 rounded-2xl border border-slate-700">
-                        <p class="font-bold text-slate-400 mb-2">EXTRACONTRATTUALE</p>
-                        <p class="text-sm">Protegge i terzi (pedoni, altri veicoli). Questa è l'unica coperta dalla <span class="highlight">RCA</span>.</p>
-                    </div>
-                </div>
-                <div class="critical-warning p-6 rounded-2xl">
-                    <h3 class="text-red-500 font-black mb-3 italic uppercase text-xs">Errore Esame 40% - 35%</h3>
-                    <p class="text-slate-200 text-sm mb-4 italic">"La RCA copre la responsabilità contrattuale" / "Danno al pedone = Contrattuale"</p>
-                    <p class="text-xs bg-red-950 p-3 rounded-lg">
-                        <span class="text-red-400 font-bold uppercase">Chiarimento Tecnico:</span> Se investi un pedone (35% errore), lui non ha un biglietto, quindi non c'è contratto. È <span class="font-bold underline">EXTRACONTRATTUALE</span>. Se il passeggero cade (40% errore), è <span class="font-bold underline">CONTRATTUALE</span> e la RCA non interviene per inadempienza.
-                    </p>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 6: Gestione Bagagli e Forza Maggiore -->
-        <div class="slide" data-step="6">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Custodia Bagagli: Il Limite</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="space-y-4">
-                    <p class="text-slate-300 italic">Il vettore risponde della perdita o avaria a meno che non provi il caso fortuito o la forza maggiore.</p>
-                    <div class="tech-analysis p-6 rounded-2xl">
-                        <p class="text-xs font-bold uppercase text-blue-400 mb-3">Casi di Esclusione Responsabilità</p>
-                        <ul class="text-sm space-y-2">
-                            <li><i class="fa-solid fa-bolt text-yellow-500 mr-2"></i>Calamità naturali (es: albero su bus)</li>
-                            <li><i class="fa-solid fa-mask text-slate-500 mr-2"></i>Rapina (Forza maggiore)</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="critical-warning p-6 rounded-2xl border-l-orange-500 bg-orange-500/5">
-                    <h3 class="text-orange-500 font-black mb-3 italic uppercase text-xs">Errore Esame 31% - 17%</h3>
-                    <p class="text-slate-200 text-sm mb-4">La responsabilità termina alla consegna all'<strong>albergatore</strong>, non in camera!</p>
-                    <p class="text-xs p-3 bg-slate-950 rounded-lg italic">Nota: È il vettore a dover provare di aver fatto tutto il possibile (inversione dell'onere della prova).</p>
-                </div>
-            </div>
-        </div>
-
-        <!-- SLIDE 7: Anatomia dell'Errore #1 - I Documenti (43%) -->
-        <div class="slide" data-step="7">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Anatomia Errore: I Documenti</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="bg-red-950/20 p-8 rounded-3xl border-2 border-red-500/50 shadow-2xl">
-                <h3 class="text-2xl font-black text-red-500 uppercase mb-4 tracking-tighter">IL QUIZ PIÙ SBAGLIATO (43% DI ERRORE)</h3>
-                <p class="text-2xl mb-6 italic text-slate-200">"I danni da inesattezza dei <span class="highlight uppercase underline">documenti</span> sono a carico del vettore"</p>
-                <div class="grid md:grid-cols-2 gap-8">
-                    <div class="bg-slate-900/80 p-6 rounded-xl border border-white/5">
-                        <p class="text-red-400 font-bold uppercase text-xs mb-2">Perché l'autista cade qui?</p>
-                        <p class="text-sm text-slate-400 leading-relaxed">Si confonde l'aspetto operativo (io porto i documenti) con quello legale (chi li ha emessi). L'autista pensa: "Se la polizia mi multa, pago io".</p>
-                    </div>
-                    <div class="bg-green-900/20 p-6 rounded-xl border border-green-500/30">
-                        <p class="text-green-400 font-bold uppercase text-xs mb-2">Interpretazione Tecnica Corretta</p>
-                        <p class="text-sm text-slate-200 font-medium">La legge è chiara: la responsabilità dell'esattezza dei dati e dei documenti necessari al viaggio ricade sul <span class="text-green-400 font-black uppercase text-lg">COMMITTENTE</span>. È un suo obbligo contrattuale fornirli corretti.</p>
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>Il contratto di trasporto è un contratto atipico.</p>
+                            <span class="quiz-analysis">Nocciolo: Falso. È TIPICO perché regolato dal Codice Civile.</span>
+                        </div>
                     </div>
                 </div>
             </div>
         </div>
-
-        <!-- SLIDE 8: Anatomia dell'Errore #2 - Solidarietà e Soggetti -->
-        <div class="slide" data-step="8">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Anatomia Errore: Solidarietà</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="grid md:grid-cols-2 gap-10">
-                <div class="trap-box p-8 rounded-3xl">
-                    <h3 class="text-red-500 font-black text-xs uppercase mb-4 italic">Errore 37% - Figure Terze</h3>
-                    <p class="text-lg italic mb-4 text-slate-300">"Paga l'agenzia o l'organizzatore del gruppo se i dati sono errati."</p>
-                    <p class="text-sm text-slate-400 border-t border-red-500/20 pt-4">
-                        FALSO. Non importa chi è l'intermediario. La responsabilità per i dati è del <span class="highlight">COMMITTENTE</span>.
-                    </p>
-                </div>
-                <div class="tech-analysis p-8 rounded-3xl">
-                    <h3 class="text-blue-400 font-black text-xs uppercase mb-4 italic">Il Ruolo del Conducente (Quiz 29%)</h3>
-                    <p class="text-lg text-slate-200">La responsabilità contrattuale può ricadere sul <span class="highlight">CONDUCENTE</span>.</p>
-                    <p class="text-xs text-slate-500 mt-4 italic">È VERO: Conducente e Vettore rispondono in solido dell'esecuzione materiale del viaggio.</p>
-                </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">Art. 1678 C.C.</span>
+                <span class="legend-tag">Contratto Tipico</span>
+                <span class="legend-tag">Oggetto del Contratto</span>
+                <span class="legend-tag">Viaggiatore</span>
             </div>
         </div>
-
-        <!-- SLIDE 9: Relazione Materiale (34% Errore) -->
-        <div class="slide" data-step="9">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Conclusione del Rapporto</h2>
-                <div class="h-1 w-20 bg-blue-500 rounded"></div>
-            </div>
-            <div class="bg-blue-900/10 p-10 rounded-3xl border border-blue-500/30">
-                <h3 class="text-xl font-bold text-blue-400 mb-6">QUANDO FINISCE IL CONTRATTO?</h3>
-                <p class="text-2xl italic leading-snug mb-8 text-slate-200">"Quando viene meno ogni <span class="highlight text-3xl">RELAZIONE MATERIALE</span> fra viaggiatore e mezzo di trasporto."</p>
-                <div class="grid md:grid-cols-3 gap-4 text-center">
-                    <div class="p-4 bg-slate-900 rounded-xl border border-white/5">
-                        <i class="fa-solid fa-bus text-blue-500 mb-2"></i>
-                        <p class="text-xs">Mezzo fermo</p>
-                    </div>
-                    <div class="p-4 bg-slate-900 rounded-xl border border-white/5">
-                        <i class="fa-solid fa-person-walking-arrow-right text-blue-500 mb-2"></i>
-                        <p class="text-xs">Passeggero sceso</p>
-                    </div>
-                    <div class="p-4 bg-slate-900 rounded-xl border border-white/5">
-                        <i class="fa-solid fa-suitcase text-blue-500 mb-2"></i>
-                        <p class="text-xs">Bagaglio riconsegnato</p>
-                    </div>
-                </div>
-                <p class="mt-8 text-sm text-slate-500 text-center uppercase font-bold tracking-widest italic">Solo allora l'autista ha assolto il suo compito legale.</p>
-            </div>
-        </div>
-
-        <!-- SLIDE 10: RIEPILOGO TECNICO -->
-        <div class="slide" data-step="10">
-            <div class="mb-8">
-                <h2 class="text-3xl font-bold text-white mb-2">Recap Professionale</h2>
-                <div class="h-1 w-20 bg-green-500 rounded"></div>
-            </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-4 mb-10 text-sm">
-                <div class="p-4 bg-slate-800 rounded-xl border border-white/5 flex items-center">
-                    <span class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mr-4 shrink-0">1</span>
-                    <p>Oggetto = <span class="highlight">TRASFERIMENTO</span> (Mai viaggiatore)</p>
-                </div>
-                <div class="p-4 bg-slate-800 rounded-xl border border-white/5 flex items-center">
-                    <span class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mr-4 shrink-0">2</span>
-                    <p>Diritto = Verso il <span class="highlight">VETTORE</span> (Mai committente)</p>
-                </div>
-                <div class="p-4 bg-slate-800 rounded-xl border border-white/5 flex items-center">
-                    <span class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mr-4 shrink-0">3</span>
-                    <p>Documenti = Onere del <span class="highlight uppercase">COMMITTENTE</span></p>
-                </div>
-                <div class="p-4 bg-slate-800 rounded-xl border border-white/5 flex items-center">
-                    <span class="w-8 h-8 rounded-full bg-blue-500/20 text-blue-400 flex items-center justify-center mr-4 shrink-0">4</span>
-                    <p>RCA = Copre <span class="highlight underline">PEDONI</span> (Mai inadempienza contratto)</p>
-                </div>
-            </div>
-            <button onclick="goToSlide(1)" class="w-full bg-blue-600 py-4 rounded-2xl text-white font-black uppercase tracking-widest hover:bg-blue-500 shadow-2xl transition">
-                Ricomincia il Percorso Formativo
-            </button>
-        </div>
-
     </div>
 
-    <!-- Navigazione Inferiore -->
-    <div class="bg-slate-950 p-6 flex justify-between items-center border-t border-white/10">
-        <button id="prevBtn" onclick="changeSlide(-1)" class="text-slate-500 font-bold hover:text-white transition invisible flex items-center">
-            <i class="fa-solid fa-arrow-left mr-2"></i> INDIETRO
-        </button>
-        <button id="nextBtn" onclick="changeSlide(1)" class="bg-blue-600 px-10 py-3 rounded-xl font-black text-white hover:bg-blue-500 transition shadow-lg flex items-center">
-            PROSSIMO <i class="fa-solid fa-arrow-right ml-3 text-blue-300"></i>
-        </button>
+    <!-- Slide 5: Funzioni Biglietto -->
+    <div class="slide-container" id="slide5">
+        <h2 class="slide-title">Le Funzioni del Biglietto</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="text-block">
+                    <p>Il biglietto non è solo un permesso, ma un documento legale con tre facce:</p>
+                    <div style="margin-top: 20px; display: grid; gap: 10px;">
+                        <div style="background: #eef2ff; padding: 15px; border-radius: 8px; font-weight: 700; color: var(--primary);">1. Titolo di Legittimazione</div>
+                        <div style="background: #eef2ff; padding: 15px; border-radius: 8px; font-weight: 700; color: var(--primary);">2. Scontrino Fiscale</div>
+                        <div style="background: #eef2ff; padding: 15px; border-radius: 8px; font-weight: 700; color: var(--primary);">3. Prova del Diritto</div>
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>Il biglietto serve a pretendere il viaggio dal committente.</p>
+                            <span class="quiz-analysis">Nocciolo: Errore del 37%. Si pretende dal VETTORE (azienda).</span>
+                        </div>
+                    </div>
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>Individua il vettore che ha diritto al trasporto.</p>
+                            <span class="quiz-analysis">Nocciolo: Errore del 33%. Individua il VIAGGIATORE avente diritto.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">Legittimazione</span>
+                <span class="legend-tag">Vettore</span>
+                <span class="legend-tag">Committente</span>
+                <span class="legend-tag">Scontrino Fiscale</span>
+            </div>
+        </div>
     </div>
+
+    <!-- Slide 6: Contenuti Obbligatori -->
+    <div class="slide-container" id="slide6">
+        <h2 class="slide-title">Anatomia del Biglietto</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div style="background: #f8fafc; padding: 35px; border-radius: 20px; border: 2px solid var(--accent);">
+                    <h3 style="font-size: 22px; color: var(--accent); margin-bottom: 20px; text-transform: uppercase;">Sempre Obbligatorio</h3>
+                    <ul style="padding-left: 20px; font-weight: 700;">
+                        <li>Dati fiscali del vettore</li>
+                        <li>Prezzo del trasporto</li>
+                        <li>Fermate di SALITA e DISCESA</li>
+                    </ul>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>Non è indispensabile indicare le fermate di salita e discesa.</p>
+                            <span class="quiz-analysis">Falso: Errore del 38%. Le tue fermate sono indispensabili.</span>
+                        </div>
+                    </div>
+                    <div class="quiz-item true">
+                        <i class="fa-solid fa-circle-check quiz-icon"></i>
+                        <div>
+                            <p>Non è indispensabile riportare nome e cognome del passeggero.</p>
+                            <span class="quiz-analysis">Vero: Per i servizi regolari il nome non serve.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">Salita e Discesa</span>
+                <span class="legend-tag">Vettore</span>
+                <span class="legend-tag">Servizio Regolare</span>
+                <span class="legend-tag">Indispensabile</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 7: Responsabilità RCA -->
+    <div class="slide-container" id="slide7">
+        <h2 class="slide-title">Responsabilità e Assicurazione</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div style="background: var(--primary); color: white; padding: 35px; border-radius: 20px;">
+                    <h3 style="color: #60a5fa; font-size: 24px; margin-bottom: 20px;">Il confine della RCA</h3>
+                    <p style="color: #ffffff; font-size: 18px;">La <strong>RCA</strong> (Responsabilità Civile Auto) copre solo i danni <u>extracontrattuali</u> verso pedoni e terzi esterni.</p>
+                    <p style="color: #ffffff; font-size: 18px; margin-top: 15px;">I danni ai passeggeri (dentro il bus) ricadono nella responsabilità <u>contrattuale</u> del vettore.</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>La RCA copre la responsabilità contrattuale.</p>
+                            <span class="quiz-analysis">Falso: Errore del 40%. Copre solo verso l'esterno.</span>
+                        </div>
+                    </div>
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>Il vettore risponde per resp. contrattuale verso un pedone.</p>
+                            <span class="quiz-analysis">Falso: Errore del 35%. Il pedone è extracontrattuale.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">RCA</span>
+                <span class="legend-tag">Resp. Contrattuale</span>
+                <span class="legend-tag">Resp. Extracontrattuale</span>
+                <span class="legend-tag">Pedone</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 8: Documenti e Committente -->
+    <div class="slide-container" id="slide8">
+        <h2 class="slide-title">I Documenti di Viaggio</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="text-block">
+                    <p style="font-size: 24px; font-weight: 700; color: var(--accent);">Il "Killer" degli Esami</p>
+                    <p>La legge dice che l'esattezza dei dati e dei documenti è un onere di chi commissiona il lavoro.</p>
+                    <p style="margin-top: 15px; font-weight: 700;">Documenti errati = Colpa del Committente.</p>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>I danni da inesattezza dei documenti sono a carico del vettore.</p>
+                            <span class="quiz-analysis">Il quiz più sbagliato (43%): Paga il COMMITTENTE!</span>
+                        </div>
+                    </div>
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>Paga l'agenzia o l'organizzatore del gruppo.</p>
+                            <span class="quiz-analysis">Falso: Errore del 37%. Solo il COMMITTENTE risponde.</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">Committente</span>
+                <span class="legend-tag">Documenti Inesatti</span>
+                <span class="legend-tag">Vettore</span>
+                <span class="legend-tag">Agenzia</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Slide 9: Conclusione Rapporto -->
+    <div class="slide-container" id="slide12">
+        <h2 class="slide-title">Il Fine Viaggio</h2>
+        <div class="content-area">
+            <div class="two-column">
+                <div class="text-block">
+                    <p style="font-size: 22px;">Il conducente ha finito il suo dovere legale solo quando finisce la <strong>RELAZIONE MATERIALE</strong>.</p>
+                    <div style="background: #f1f5f9; padding: 25px; border-radius: 12px; margin-top: 20px;">
+                        <p style="font-weight: 700;">Scendere dal bus + Riprendere la valigia.</p>
+                    </div>
+                </div>
+                <div class="quiz-container">
+                    <div class="quiz-item true">
+                        <i class="fa-solid fa-circle-check quiz-icon"></i>
+                        <div>
+                            <p>Si conclude quando viene meno ogni relazione materiale.</p>
+                            <span class="quiz-analysis">Vero: Errore del 34%. È la formula corretta.</span>
+                        </div>
+                    </div>
+                    <div class="quiz-item false">
+                        <i class="fa-solid fa-circle-xmark quiz-icon"></i>
+                        <div>
+                            <p>Il rapporto ha termine quando il passeggero discende dal mezzo.</p>
+                            <span class="quiz-analysis">Falso: Devi riconsegnare anche i bagagli!</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="legend-footer">
+            <div class="legend-title">Glossario Slide:</div>
+            <div class="legend-items">
+                <span class="legend-tag">Relazione Materiale</span>
+                <span class="legend-tag">Viaggiatore</span>
+                <span class="legend-tag">Conclusione Rapporto</span>
+                <span class="legend-tag">Bagaglio</span>
+            </div>
+        </div>
+    </div>
+
 </div>
 
 <script>
-    let currentSlide = 1;
-    const totalSlides = 10;
+    let currentSlide = 0;
+    const slides = document.querySelectorAll('.slide-container');
+    const totalSlides = slides.length;
 
-    function changeSlide(direction) {
-        let next = currentSlide + direction;
-        if (next >= 1 && next <= totalSlides) {
-            goToSlide(next);
+    function showSlide(index) {
+        slides.forEach((slide, i) => {
+            slide.classList.remove('active');
+            if (i === index) {
+                slide.classList.add('active');
+            }
+        });
+        
+        // Disable buttons at ends
+        document.getElementById('prevBtn').disabled = (index === 0);
+        document.getElementById('nextBtn').disabled = (index === totalSlides - 1);
+    }
+
+    function nextSlide() {
+        if (currentSlide < totalSlides - 1) {
+            currentSlide++;
+            showSlide(currentSlide);
         }
     }
 
-    function goToSlide(n) {
-        document.querySelectorAll('.slide').forEach(s => s.classList.remove('active'));
-        document.querySelector(`.slide[data-step="${n}"]`).classList.add('active');
-        currentSlide = n;
-        updateUI();
-    }
-
-    function updateUI() {
-        document.getElementById('slideCounter').innerText = (currentSlide < 10 ? '0' : '') + currentSlide + " / " + (totalSlides < 10 ? '0' : '') + totalSlides;
-        document.getElementById('progressBar').style.width = (currentSlide / totalSlides * 100) + "%";
-        
-        document.getElementById('prevBtn').style.visibility = currentSlide === 1 ? 'hidden' : 'visible';
-        
-        const nextBtn = document.getElementById('nextBtn');
-        if (currentSlide === totalSlides) {
-            nextBtn.classList.replace('bg-blue-600', 'bg-green-600');
-            nextBtn.innerHTML = 'FINE <i class="fa-solid fa-check-double ml-3"></i>';
-        } else {
-            nextBtn.classList.replace('bg-green-600', 'bg-blue-600');
-            nextBtn.innerHTML = 'PROSSIMO <i class="fa-solid fa-arrow-right ml-3 text-blue-300"></i>';
+    function prevSlide() {
+        if (currentSlide > 0) {
+            currentSlide--;
+            showSlide(currentSlide);
         }
     }
 
+    // Keyboard support
     document.addEventListener('keydown', (e) => {
-        if (e.key === "ArrowRight") changeSlide(1);
-        if (e.key === "ArrowLeft") changeSlide(-1);
+        if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+        if (e.key === 'ArrowLeft') prevSlide();
     });
+
+    // Initialize
+    showSlide(0);
 </script>
 
 </body>
